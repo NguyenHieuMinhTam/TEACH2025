@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../navigation/profile_info_page.dart';
+import '../navigation/language_selector_page.dart';
+import '../navigation/security-setting-page.dart';
+import 'package:my_app/Pages/navigation/theme_switch_page.dart';
+import 'package:my_app/Pages/navigation/help_center_page.dart';
+import 'package:my_app/Pages/navigation/feedback_page.dart';
+import 'package:my_app/Pages/navigation/privacy_policy_page.dart';
+import 'package:my_app/Pages/navigation/notification_page.dart';
+import 'package:my_app/Pages/navigation/payment_page.dart';
 
 class MenuPage extends StatelessWidget {
   final VoidCallback? onLogout;
@@ -202,7 +210,12 @@ class MenuPage extends StatelessWidget {
                           ? 'Đổi mật khẩu, xác thực 2 bước'
                           : 'Cài đặt bảo mật tài khoản',
                       onTap: () {
-                        // Navigate to security
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SecuritySettingsPage(),
+                          ),
+                        );
                       },
                     ),
                     
@@ -212,6 +225,12 @@ class MenuPage extends StatelessWidget {
                       subtitle: 'Cài đặt thông báo và nhắc nhở',
                       onTap: () {
                         // Navigate to notifications
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => NotificationsPage(),
+                          ),
+                        );
                       },
                     ),
                     
@@ -221,6 +240,12 @@ class MenuPage extends StatelessWidget {
                       subtitle: 'Quản lý thẻ và tài khoản ngân hàng',
                       onTap: () {
                         // Navigate to payment
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => PaymentMethodsPage(),
+                          ),
+                        );
                       },
                     ),
                     
@@ -229,7 +254,12 @@ class MenuPage extends StatelessWidget {
                       title: 'Ngôn ngữ',
                       subtitle: 'Tiếng Việt',
                       onTap: () {
-                        // Navigate to language
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LanguageSelectorPage(),
+                          ),
+                        );
                       },
                     ),
                     
@@ -239,6 +269,12 @@ class MenuPage extends StatelessWidget {
                       subtitle: 'Chế độ sáng/tối, màu sắc',
                       onTap: () {
                         // Navigate to theme
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ThemeSwitcherPage(),
+                          ),
+                        );
                       },
                     ),
                   ],
@@ -274,6 +310,11 @@ class MenuPage extends StatelessWidget {
                       subtitle: 'Câu hỏi thường gặp, hướng dẫn',
                       onTap: () {
                         // Navigate to help center
+                        // Trung tâm trợ giúp
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const HelpCenterPage()),
+                        );
                       },
                     ),
                     
@@ -283,6 +324,11 @@ class MenuPage extends StatelessWidget {
                       subtitle: 'Gửi khiếu nại, góp ý cải thiện',
                       onTap: () {
                         // Navigate to feedback
+                        // Khiếu nại & Phản hồi
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const FeedbackPage()),
+                        );
                       },
                     ),
                     
@@ -301,6 +347,11 @@ class MenuPage extends StatelessWidget {
                       subtitle: 'Điều khoản sử dụng và quyền riêng tư',
                       onTap: () {
                         // Navigate to privacy policy
+                        // Chính sách bảo mật
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const PrivacyPolicyPage()),
+                        );
                       },
                     ),
                     
@@ -482,7 +533,7 @@ class MenuPage extends StatelessWidget {
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
           content: const Text(
-            'Ứng dụng phiên bản 1.0.0\n\nĐây là ứng dụng mẫu sử dụng Flutter và Firebase.',
+            'Bạn đang ở phiên bản 1.0.0',
           ),
           actions: [
             TextButton(
