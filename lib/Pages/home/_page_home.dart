@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:my_app/Pages/home/_page_electrical.dart';
+import 'package:my_app/Pages/home/_page_nha.dart';
+import 'package:my_app/Pages/home/_page_water.dart';
 import '../../widgets/_buildFunctionIcon.dart';
 import '../../widgets/add_new_dialog.dart';
 import '../../model/function_item.dart';
@@ -34,7 +37,12 @@ class _HomePageContentState extends State<HomePageContent> {
         label: "Nhà",
         onTap: () {
           debugPrint("Home clicked!");
-          _showSnackBar("Đã nhấn vào Nhà");
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const SmartHomePage(),
+            ),
+          );
         },
       ),
       FunctionItem(
@@ -45,21 +53,54 @@ class _HomePageContentState extends State<HomePageContent> {
         label: "Điện",
         onTap: () {
           debugPrint("Power clicked!");
-          _showSnackBar("Đã nhấn vào Điện");
+          // _showSnackBar("Đã nhấn vào Điện");
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const ElectricPage(),
+            ),
+          );
         },
       ),
       FunctionItem(
         id: 'water',
         icon: Icons.water,
         color: Colors.blue[600]!,
-        tooltip: "Nước",
+        tooltip: "Nước sinh hoạt",
         label: "Nước",
         onTap: () {
           debugPrint("Water clicked!");
-          _showSnackBar("Đã nhấn vào Nước");
+          // _showSnackBar("Đã nhấn vào Nước");
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const WaterPage(),
+            ),
+          );
         },
       ),
     ];
+    //Chức năng phụ
+    // final availableFunctions = _getAvailableFunctions(List <FunctionItem> existingFunctions);
+    // for (var data in availableFunctions) {
+    //   _addNewFunction(
+    //     FunctionItem(
+    //       id: data['security'], 
+    //       icon: data['Icons.security'], 
+    //       color: data['color.red'], 
+    //       tooltip: data ['An Ninh'], 
+    //       label: data ['An ninh'], 
+    //       onTap: () {
+    //         Navigator.push(
+    //           context, 
+    //           MaterialPageRoute(
+    //             builder: (context) => const
+    //           ),
+    //         );
+    //       },
+    //     ),
+    //   );
+    // }
   }
 
   void _addNewFunction(FunctionItem newFunction) {
@@ -116,12 +157,18 @@ class _HomePageContentState extends State<HomePageContent> {
               onTap: isEditMode ? null : item.onTap,
             ),
             
-            if (isEditMode && !isProtected)
+            if (isEditMode)
               Positioned(
                 top:  -2,
                 right: 20,
                 child: GestureDetector(
-                  onTap: () => _showDeleteDialog(item),
+                  onTap: () {
+                    if (isProtected) {
+                      _showSnackBar('Không thể xóa chức năng chính!'); //thêm ký hiệu xóa cho các chức năng chính nhưng không cho phép xóa
+                    } else {
+                      _showDeleteDialog(item);
+                    }
+                  },
                   child: Container(
                     width: 24,
                     height: 24,
@@ -147,7 +194,7 @@ class _HomePageContentState extends State<HomePageContent> {
       FunctionIcon(
         icon: Icons.add,
         color: Colors.grey[600]!,
-        tooltip: "Thêm mới",
+        tooltip: "Thêm chức năng mới",
         label: "Thêm",
         onTap: isEditMode ? null : () => _showAddNewDialog(),
       ),
@@ -214,7 +261,7 @@ class _HomePageContentState extends State<HomePageContent> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        duration: const Duration(seconds: 2),
+        duration: const Duration(seconds: 1),
         backgroundColor: Colors.green,
       ),
     );

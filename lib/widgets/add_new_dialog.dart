@@ -13,7 +13,7 @@ class AddNewDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final availableFunctions = _getAvailableFunctions();
+    final availableFunctions = getAvailableFunctions();
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Dialog(
@@ -177,15 +177,16 @@ class AddNewDialog extends StatelessWidget {
     );
   }
 
-  List<Map<String, dynamic>> _getAvailableFunctions() {
+
+  List<Map<String, dynamic>> getAvailableFunctions() {
     final allFunctions = [
-      {
-        'id': 'wifi',
-        'icon': Icons.wifi,
-        'title': 'WiFi',
-        'subtitle': 'Quản lý kết nối WiFi',
-        'color': Colors.purple[600]!,
-      },
+      // {
+      //   'id': 'wifi',
+      //   'icon': Icons.wifi,
+      //   'title': 'WiFi',
+      //   'subtitle': 'Quản lý kết nối WiFi',
+      //   'color': Colors.purple[600]!,
+      // },
       {
         'id': 'security',
         'icon': Icons.security,
@@ -193,61 +194,103 @@ class AddNewDialog extends StatelessWidget {
         'subtitle': 'Hệ thống camera và báo động',
         'color': Colors.red[600]!,
       },
+      // {
+      //   'id': 'temperature',
+      //   'icon': Icons.thermostat,
+      //   'title': 'Nhiệt Độ',
+      //   'subtitle': 'Điều khiển nhiệt độ phòng',
+      //   'color': Colors.orange[600]!,
+      // },
+      // {
+      //   'id': 'lighting',
+      //   'icon': Icons.lightbulb_outline,
+      //   'title': 'Ánh Sáng',
+      //   'subtitle': 'Điều khiển đèn thông minh',
+      //   'color': Colors.yellow[600]!,
+      // },
+      // {
+      //   'id': 'music',
+      //   'icon': Icons.music_note,
+      //   'title': 'Âm Nhạc',
+      //   'subtitle': 'Hệ thống âm thanh',
+      //   'color': Colors.green[600]!,
+      // },
+      // {
+      //   'id': 'doorlock',
+      //   'icon': Icons.lock,
+      //   'title': 'Khóa Cửa',
+      //   'subtitle': 'Khóa thông minh',
+      //   'color': Colors.brown[600]!,
+      // },
+      // {
+      //   'id': 'garage',
+      //   'icon': Icons.garage,
+      //   'title': 'Garage',
+      //   'subtitle': 'Điều khiển cửa garage',
+      //   'color': Colors.grey[700]!,
+      // },
+      // {
+      //   'id': 'garden',
+      //   'icon': Icons.local_florist,
+      //   'title': 'Vườn',
+      //   'subtitle': 'Hệ thống tưới cây',
+      //   'color': Colors.teal[600]!,
+      // },
+      // {
+      //   'id': 'vacuum',
+      //   'icon': Icons.cleaning_services,
+      //   'title': 'Robot Hút Bụi',
+      //   'subtitle': 'Điều khiển robot dọn dẹp',
+      //   'color': Colors.indigo[600]!,
+      // },
+      // {
+      //   'id': 'curtain',
+      //   'icon': Icons.curtains,
+      //   'title': 'Rèm Cửa',
+      //   'subtitle': 'Rèm cửa tự động',
+      //   'color': Colors.pink[600]!,
+      // },
       {
-        'id': 'temperature',
-        'icon': Icons.thermostat,
-        'title': 'Nhiệt Độ',
-        'subtitle': 'Điều khiển nhiệt độ phòng',
-        'color': Colors.orange[600]!,
+        'id': 'Offer',
+        'icon': Icons.local_offer,
+        'title': 'Ưu đãi',
+        'subtitle': 'Ưu đãi, khuyến mãi từ đối tác thanh toán',
+        'color': Colors.pink[600]!,
       },
       {
-        'id': 'lighting',
-        'icon': Icons.lightbulb_outline,
-        'title': 'Ánh Sáng',
-        'subtitle': 'Điều khiển đèn thông minh',
-        'color': Colors.yellow[600]!,
+        'id': 'maintenance',
+        'icon': Icons.build,
+        'title': 'Bảo trì',
+        'subtitle': 'Dọn dẹp, sửa chữa định kỳ',
+        'color': Colors.blueGrey[600]!,
       },
       {
-        'id': 'music',
-        'icon': Icons.music_note,
-        'title': 'Âm Nhạc',
-        'subtitle': 'Hệ thống âm thanh',
+        'id': 'Schedule',
+        'icon': Icons.schedule,
+        'title': 'Hẹn giờ',
+        'subtitle': 'Hẹn giờ bật, tắt thiết bị',
+        'color': Colors.purple[600]!,
+      },
+      {
+        'id': 'Payment',
+        'icon': Icons.payment,
+        'title': 'Thanh toán',
+        'subtitle': 'Thanh toán nhanh trực tuyến',
         'color': Colors.green[600]!,
       },
       {
-        'id': 'doorlock',
-        'icon': Icons.lock,
-        'title': 'Khóa Cửa',
-        'subtitle': 'Khóa thông minh',
-        'color': Colors.brown[600]!,
+        'id': 'Save energy',
+        'icon': Icons.eco,
+        'title': 'Tiêu thụ',
+        'subtitle': 'Hạn mức tiêu thụ',
+        'color': Colors.blue[600]!,
       },
       {
-        'id': 'garage',
-        'icon': Icons.garage,
-        'title': 'Garage',
-        'subtitle': 'Điều khiển cửa garage',
-        'color': Colors.grey[700]!,
-      },
-      {
-        'id': 'garden',
-        'icon': Icons.local_florist,
-        'title': 'Vườn',
-        'subtitle': 'Hệ thống tưới cây',
-        'color': Colors.teal[600]!,
-      },
-      {
-        'id': 'vacuum',
-        'icon': Icons.cleaning_services,
-        'title': 'Robot Hút Bụi',
-        'subtitle': 'Điều khiển robot dọn dẹp',
-        'color': Colors.indigo[600]!,
-      },
-      {
-        'id': 'curtain',
-        'icon': Icons.curtains,
-        'title': 'Rèm Cửa',
-        'subtitle': 'Rèm cửa tự động',
-        'color': Colors.pink[600]!,
+        'id': 'IoT',
+        'icon': Icons.devices,
+        'title': 'IoT',
+        'subtitle': 'Điều khiển thiết bị thông minh',
+        'color': Colors.orange[600]!,
       },
     ];
 

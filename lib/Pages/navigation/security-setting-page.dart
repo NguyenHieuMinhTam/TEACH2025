@@ -213,7 +213,7 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
                 ),
                 child: const Text(
                   "Đổi mật khẩu",
-                  style: TextStyle(color: Colors.white, fontSize: 18),
+                  style: TextStyle(color: Color.fromARGB(255, 15, 14, 14), fontSize: 18),
                 ),
               ),
             ),
@@ -229,7 +229,7 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
               title: const Text("Bật xác thực 2 bước để tăng cường bảo mật tài khoản"),
               value: _twoFactorEnabled,
               onChanged: (val) => _toggle2FA(),
-              activeColor: Colors.deepPurple,
+              activeThumbColor: Colors.deepPurple,
             ),
             if (_twoFactorEnabled && _otpVerified)
               Padding(
